@@ -1,11 +1,45 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import HeroTeam3 from '../components/HeroTeam3.astro';
+import TrabajosZoomHeroGrid from '../components/TrabajosZoomHeroGrid.astro';
+import MantrasScroll from '../components/MantrasScroll.astro';
+import ServiciosTeam3 from '../components/ServiciosTeam3.astro';
+import FooterTeam3 from '../components/FooterTeam3.astro';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<SiteLayout title="team3 — Branding & Websites">
+  <HeroTeam3 />
+  <TrabajosZoomHeroGrid />
+
+  <MantrasScroll
+    eyebrow="TEAM3"
+    steps={[
+      "PRODUCTOS DIGITALES QUE LA GENTE AMA",
+      "DISEÑO + ENGINEERING CON CALIDAD PREMIUM",
+      "LANZAMOS RÁPIDO, ESCALAMOS SEGURO"
+    ]}
+    finalLines={[
+      "OFRECES ALGO PODEROSO.",
+      "LAS PERSONAS MERECEN DESCUBRIRLO.",
+      "NO LOS DETENGAS CON UNA IMAGEN O EXPERIENCIA MEDIOCRE."
+    ]}
+    finalCTA="UNA MARCA Y UN SOFTWARE QUE TE CONVIERTAN EN SU PRIMERA OPCIÓN"
+  />
+  <ServiciosTeam3
+  />
+  <FooterTeam3
+    brand="TEAM3"
+    tagline="Donde la Creacion continua™"
+    addressLines={[
+      "1 Tuxtla, Chiapas, México"
+    ]}
+    links={[
+      { label: "PROCESO",  href: "#proceso" },
+      { label: "NUESTRO TRABAJO",  href: "#trabajos" },
+      { label: "SERVICIOS",  href: "#servicios" },
+      { label: "CONTACTO",   href: "#contacto" },
+    ]}
+    instagram="https://instagram.com/tu_cuenta"
+    linkedin="https://linkedin.com/company/tu_empresa"
+  />
+</SiteLayout>

@@ -1,0 +1,180 @@
+<section id="hero" class="relative overflow-hidden min-h-[100svh] text-white bg-[#121314]">
+
+  <!-- Fondo: malla + viñeta -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+    <div class="absolute inset-0 opacity-[0.07]"
+         style="background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:56px 56px;"></div>
+    <div class="absolute inset-0" style="background:
+      radial-gradient(90vmax 90vmax at 10% 15%,#22d3ee14 0%,transparent 55%),
+      radial-gradient(70vmax 70vmax at 80% 20%,#10b98112 0%,transparent 60%);"></div>
+    <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#121314] to-transparent"></div>
+  </div>
+
+  <!-- NAV píldora flotante -->
+  <header class="sticky top-4 z-50">
+    <nav class="max-w-6xl mx-auto px-3">
+      <div class="mx-auto flex items-center justify-between gap-4 rounded-[2.5rem]
+                  px-5 md:px-8 h-14 border border-white/10 bg-[#1a1b1e]/70 backdrop-blur-xl
+                  shadow-[0_10px_50px_rgba(0,0,0,.35)]">
+        <a href="#hero" class="flex items-center gap-3">
+          <span class="inline-flex h-7 w-7 rounded-md bg-gradient-to-br from-cyan-400 to-emerald-400 shadow-[0_10px_24px_rgba(16,185,129,.35)]"></span>
+          <span class="font-extrabold tracking-tight">TEAM3</span>
+        </a>
+        <ul class="hidden md:flex items-center gap-8 text-sm">
+          <li><a href="#servicios" class="hover:opacity-80 transition">Servicios</a></li>
+          <li><a href="#trabajos"  class="hover:opacity-80 transition">Trabajos</a></li>
+          <li><a href="#proceso"   class="hover:opacity-80 transition">Proceso</a></li>
+          <li><a href="#about"     class="hover:opacity-80 transition">Nosotros</a></li>
+        </ul>
+        <div class="flex items-center gap-3">
+          <a href="#contact"
+             class="hidden sm:inline-flex items-center justify-center rounded-full
+                    border border-white/15 bg-white text-[#0f172a]
+                    px-5 py-2.5 font-extrabold hover:bg-white/90 transition
+                    shadow-[0_8px_28px_rgba(0,0,0,.25),inset_0_-2px_0_rgba(0,0,0,.15)]">Contáctanos</a>
+          <button id="menuBtn" class="sm:hidden p-2 rounded-full border border-white/15" aria-expanded="false" aria-controls="mobileNav">
+            <span class="sr-only">Abrir menú</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú móvil -->
+      <div id="mobileNav" class="sm:hidden max-h-0 overflow-hidden transition-[max-height] duration-500 ease-in-out">
+        <div class="mt-2 rounded-3xl border border-white/10 bg-[#1a1b1e]/80 backdrop-blur-xl px-5 py-3">
+          <a class="block py-2" href="#servicios">Servicios</a>
+          <a class="block py-2" href="#trabajos">Trabajos</a>
+          <a class="block py-2" href="#proceso">Proceso</a>
+          <a class="block py-2" href="#about">Nosotros</a>
+          <a class="mt-2 inline-flex items-center justify-center rounded-full
+                    border border-white/15 bg-white text-[#0f172a]
+                    px-5 py-2.5 font-extrabold hover:bg-white/90 transition
+                    shadow-[0_8px_28px_rgba(0,0,0,.25),inset_0_-2px_0_rgba(0,0,0,.15)]" href="#contact">Contáctanos</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Contenido -->
+  <div class="container max-w-7xl mx-auto px-4 md:px-6 pt-10 md:pt-14 pb-16
+              grid lg:grid-cols-2 gap-12 items-center min-h-[calc(100svh-5rem)]">
+    <!-- IZQUIERDA -->
+    <div class="select-none leading-none min-w-0">
+      <h1 id="leftBlock"
+          class="font-extrabold uppercase tracking-[-.02em] grad-text-vert drop-shadow-[0_18px_60px_rgba(0,0,0,.45)]
+                 text-[clamp(3rem,11vw,12.5rem)] md:text-[clamp(3.5rem,10.5vw,12rem)]"
+          style="line-height:.88">
+        TEAM3<br/>DESIGN
+      </h1>
+    </div>
+
+    <!-- DERECHA -->
+    <div id="rightBlock" class="max-w-xl lg:ml-auto opacity-0 translate-y-8">
+      <h2 class="font-extrabold uppercase tracking-[-.02em]
+                 text-[clamp(1.9rem,4vw,3.2rem)] leading-[1.06]">
+        SOFTWARE QUE LA<br/>GENTE AMA USAR
+      </h2>
+      <p class="mt-5 text-zinc-300 text-lg leading-7">
+        Diseñamos y construimos productos de software de alto impacto:
+        UI/UX, web & cloud, performance real y mensajes que convierten.
+        Tu tecnología, con calidad premium.
+      </p>
+      <div class="mt-8 flex items-center gap-3">
+        <a href="#contact"
+           class="inline-flex items-center justify-center rounded-full
+                  border border-white/15 bg-white text-[#0f172a]
+                  px-7 py-3 font-extrabold hover:bg-white/90 transition
+                  shadow-[0_6px_24px_rgba(0,0,0,.25),inset_0_-2px_0_rgba(0,0,0,.18)]">CONTÁCTANOS</a>
+        <a href="#trabajos" class="inline-flex items-center rounded-full px-6 py-3
+                                 border border-white/15 hover:bg-white/5 transition">Ver trabajos</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll cue: vertical centrado (ya NO izq→der) -->
+  <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 bottom-8 items-center gap-3 text-sm text-zinc-300">
+    <span class="tracking-widest">SCROLL</span>
+    <span class="relative inline-flex items-center justify-center w-5 h-9 rounded-full border border-white/20">
+      <span class="absolute top-1 w-1 h-2 rounded-full bg-emerald-400 animate-scrollDot"></span>
+    </span>
+  </div>
+
+  <style>
+    .grad-text-vert{
+      background-image: linear-gradient(to bottom, #22d3ee 0%, #10b981 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      background-repeat:no-repeat; background-position: top center;
+      background-size:100% 0%;
+      opacity:.01; transform: translateY(16px);
+      will-change: background-size, transform, opacity;
+      text-wrap: balance;
+    }
+    /* Dot que baja y reaparece (vertical) */
+    @keyframes scrollDot {
+      0% { transform: translateY(0); opacity: .9; }
+      70% { transform: translateY(14px); opacity: .9; }
+      100% { transform: translateY(14px); opacity: 0; }
+    }
+    .animate-scrollDot { animation: scrollDot 1.6s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce){
+      .grad-text-vert{ transition:none; background-size:100% 100%; opacity:1; transform:none; }
+      #rightBlock{ opacity:1 !important; transform:none !important; transition:none !important; }
+      .animate-scrollDot{ animation: none; }
+    }
+  </style>
+
+  <script type="module">
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Burger móvil
+    const btn = document.getElementById('menuBtn');
+    const mobile = document.getElementById('mobileNav');
+    if (btn && mobile){
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        mobile.style.maxHeight = open ? '0px' : mobile.scrollHeight + 'px';
+      });
+    }
+
+    // Entrada MUCHO más lenta y suave
+    const left = document.getElementById('leftBlock');
+    const right = document.getElementById('rightBlock');
+
+    const paintVertical = (el, delay = 0) => {
+      if (!el) return;
+      el.style.transition =
+        `background-size 2.6s cubic-bezier(.16,.84,.36,1) ${delay}s,
+         opacity 1.6s cubic-bezier(.2,.7,.2,1) ${delay + 0.1}s,
+         transform 1.6s cubic-bezier(.2,.7,.2,1) ${delay + 0.1}s`;
+      requestAnimationFrame(() => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+        el.style.backgroundSize = '100% 100%';
+      });
+    };
+
+    if (!reduce) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting){
+            paintVertical(left, .15);        // título más lento
+            setTimeout(() => {               // bloque derecho aún más lento
+              right.style.transition = 'opacity 1.8s cubic-bezier(.2,.7,.2,1), transform 1.8s cubic-bezier(.2,.7,.2,1)';
+              right.style.opacity = '1';
+              right.style.transform = 'translateY(0)';
+            }, 1000);
+            io.disconnect();
+          }
+        });
+      }, { threshold: 0.45 });
+      io.observe(document.querySelector('#hero'));
+    } else {
+      if (left){ left.style.backgroundSize='100% 100%'; left.style.opacity='1'; left.style.transform='none'; }
+      if (right){ right.style.opacity='1'; right.style.transform='none'; }
+    }
+  </script>
+</section>

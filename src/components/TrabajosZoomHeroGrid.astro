@@ -1,0 +1,166 @@
+---
+type Item = { src: string; alt?: string };
+
+interface Props {
+  centerSrc?: string;
+  centerAlt?: string;
+  tiles?: Item[]; // 8 alrededor
+}
+
+const {
+  centerSrc = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2400&q=80',
+  centerAlt = 'Proyecto central',
+  tiles = [
+    { src:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2000&q=80', alt:'Dev workspace' },
+    { src:'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=80', alt:'Bridge' },
+    { src:'https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=2000&q=80', alt:'Gradient' },
+    { src:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=80', alt:'Waterfall' },
+    { src:'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=2200&q=80', alt:'Desk' },
+    { src:'https://images.unsplash.com/photo-1448932223592-d1fc686e76ea?auto=format&fit=crop&w=2000&q=80', alt:'Pencils' },
+    { src:'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=2000&q=80', alt:'Money' },
+    { src:'https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=2000&q=80', alt:'Bokeh' },
+  ]
+} = Astro.props as Props;
+
+const cells: Item[] = [
+  tiles[0], tiles[1], tiles[2],
+  tiles[3], { src: centerSrc, alt: centerAlt }, tiles[4],
+  tiles[5], tiles[6], tiles[7],
+];
+---
+
+<section class="relative bg-[#121314] text-white" data-nine-zoom id="trabajos">
+  <div data-scroller class="min-h-[260svh]">
+    <div class="sticky top-0 h-[100svh] overflow-hidden flex items-center justify-center">
+      <div data-grid class="grid3x3">
+        {cells.map((it, i) => (
+          <figure class:list={['tile', i === 4 ? 'is-center' : '']} data-center={i === 4 ? 'true' : null}>
+            <img
+              src={it.src}
+              alt={it.alt ?? ''}
+              loading={i === 4 ? 'eager' : 'lazy'}
+              decoding="async"
+              fetchpriority={i === 4 ? 'high' : 'auto'}
+              data-fallback={i}
+              onerror="this.onerror=null;this.src=`https://picsum.photos/seed/${this.dataset.fallback}/1600/1000`"
+            />
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .grid3x3{
+      /* Más ancho en desktop para que el estado final no se vea “pequeño” */
+      width: clamp(320px, 92vw, 1800px);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap, 24px);
+      transform: scale(var(--scale, 1));
+      transform-origin: center center;
+      will-change: transform;
+    }
+    .tile{
+      aspect-ratio: var(--ar, 16/9);
+      border-radius: var(--radius, 20px);
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      background: #0b0c0d;
+      backface-visibility: hidden;
+    }
+    .tile.is-center{ border-radius: calc(var(--radius, 20px) + 4px); }
+    .tile > img{ width:100%; height:100%; object-fit:cover; object-position:center; display:block; }
+
+    /* Adorno de fondo sutil */
+    [data-nine-zoom]::before{
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background:
+        radial-gradient(120vmax 80vmax at 10% 10%, #22d3ee12 0%, transparent 55%),
+        radial-gradient(120vmax 80vmax at 90% 20%, #10b98110 0%, transparent 60%);
+    }
+
+    /* Móvil: celdas 4:3 y gaps pequeños */
+    @media (max-width: 768px){
+      .grid3x3{ width: 94vw; }
+      .tile{ aspect-ratio: 4 / 3; }
+      .grid3x3{ --gap: 12px; --radius: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .grid3x3{ transform: none !important; }
+    }
+  </style>
+
+  <script is:inline>
+    // @ts-nocheck
+    (() => {
+      const root = document.currentScript?.closest('[data-nine-zoom]');
+      if (!root) return;
+
+      const reduce   = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const scroller = root.querySelector('[data-scroller]');
+      const grid     = root.querySelector('[data-grid]');
+      const center   = grid?.querySelector('[data-center="true"]');
+      if (!scroller || !grid || !center) return;
+
+      // Calcula el scale inicial para que la celda central LLENE ancho y alto.
+      const measureAndSetStart = () => {
+        grid.style.setProperty('--scale','1'); // mide en estado final
+        const vw = innerWidth  || 1;
+        const vh = innerHeight || 1;
+        const isMobile = matchMedia('(max-width:768px)').matches;
+
+        const r = isMobile ? (4/3) : (16/9); // ratio de cada celda
+        const gap = isMobile ? 12 : 24;
+        const gridWidth = Math.min(Math.max(vw * 0.92, 320), 1800); // mismo clamp del CSS
+
+        // ancho/alto de una celda en estado final (scale=1)
+        const cellW = (gridWidth - gap*2) / 3;
+        const cellH = cellW / r;
+
+        // escala necesaria para llenar viewport (con margen)
+        const sW = (vw * 0.985) / cellW;
+        const sH = (vh * (isMobile ? 0.92 : 0.90)) / cellH;
+        const start = Math.min(8, Math.max(1, Math.max(sW, sH))); // ↑ max 8 para pantallas muy grandes
+
+        // Apariencia de arranque (casi sin separaciones)
+        grid.style.setProperty('--scale', String(start));
+        grid.style.setProperty('--gap', isMobile ? '8px' : '10px');
+        grid.style.setProperty('--radius', isMobile ? '18px' : '22px');
+        return start;
+      };
+
+      let START = measureAndSetStart();
+      if (reduce) return;
+
+      const lerp = (a,b,t)=>a+(b-a)*t;
+      const smooth = t => t*t*(3-2*t);
+
+      const onScroll = () => {
+        const rect   = scroller.getBoundingClientRect();
+        const vh     = innerHeight || 1;
+        const total  = scroller.offsetHeight - vh;
+        const walked = Math.min(Math.max(-rect.top, 0), total);
+        const p      = total > 0 ? walked / total : 0;
+        const t      = smooth(p);
+
+        grid.style.setProperty('--scale', String(lerp(START, 1, t)));
+        grid.style.setProperty('--gap',   (lerp(parseFloat(getComputedStyle(grid).getPropertyValue('--gap')) || 10, 24, t)).toFixed(2) + 'px');
+        grid.style.setProperty('--radius',(lerp(parseFloat(getComputedStyle(grid).getPropertyValue('--radius')) || 22, 20, t)).toFixed(2) + 'px');
+      };
+
+      let ticking = false;
+      const handle = () => {
+        if (!ticking){
+          requestAnimationFrame(() => { onScroll(); ticking = false; });
+          ticking = true;
+        }
+      };
+
+      onScroll();
+      addEventListener('scroll', handle, { passive: true });
+      addEventListener('resize', () => { START = measureAndSetStart(); onScroll(); });
+    })();
+  </script>
+</section>

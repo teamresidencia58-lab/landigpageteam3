@@ -1,0 +1,189 @@
+---
+interface Props {
+  eyebrow?: string
+  steps?: string[]        // 3 frases (si faltan, se rellenan)
+  finalLines?: string[]   // párrafos del bloque final
+  finalCTA?: string
+}
+
+const {
+  eyebrow = "TEAM3",
+  steps = [
+    "PRODUCTOS DIGITALES QUE LA GENTE AMA",
+    "DISEÑO + ENGINEERING CON CALIDAD PREMIUM",
+    "LANZAMOS RÁPIDO, ESCALAMOS SEGURO"
+  ],
+  finalLines = [
+    "OFRECES ALGO PODEROSO.",
+    "LAS PERSONAS MERECEN DESCUBRIRLO.",
+    "NO LOS DETENGAS CON UNA IMAGEN O EXPERIENCIA MEDIOCRE."
+  ],
+  finalCTA = "UNA MARCA Y UN SOFTWARE QUE TE CONVIERTAN EN SU PRIMERA OPCIÓN"
+} = Astro.props as Props;
+
+const safeSteps = steps.slice(0, 3);
+while (safeSteps.length < 3) safeSteps.push(safeSteps[safeSteps.length - 1] ?? "");
+---
+
+<section class="relative bg-[#111213] text-white" data-mantras id="proceso">
+  <div data-scroller class="min-h-[380svh]">
+    <div class="sticky top-0 h-[100svh]">
+      <div class="h-full max-w-[120rem] mx-auto px-6 flex items-center justify-center">
+
+        <!-- Etapas 1–3 (sólo cambia la línea grande) -->
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+          <p id="eyebrow"
+             class="uppercase tracking-[.28em] font-black select-none grad-cyan
+                    text-[clamp(1rem,2vw,1.4rem)]">
+            {eyebrow}
+          </p>
+
+          <h1 id="headline"
+              class="mt-6 font-extrabold uppercase tracking-[-.02em]
+                     text-[clamp(2rem,6.5vw,5.6rem)] leading-[1.04]">
+            {safeSteps[0]}
+          </h1>
+
+          <!-- Pasamos las 3 frases al DOM (robusto y sin parsers raros) -->
+          <div id="stepsData" class="hidden" aria-hidden="true">
+            <span data-step="0">{safeSteps[0]}</span>
+            <span data-step="1">{safeSteps[1]}</span>
+            <span data-step="2">{safeSteps[2]}</span>
+          </div>
+        </div>
+
+        <!-- Etapa 4: bloque final -->
+        <div id="finalBlock"
+             class="absolute inset-0 flex flex-col items-center justify-center text-center opacity-0 pointer-events-none">
+          <div class="max-w-[72rem] space-y-4">
+            {finalLines.map(l => (
+              <p class="text-[clamp(1.15rem,3vw,2.9rem)] font-extrabold leading-[1.12]">{l}</p>
+            ))}
+          </div>
+          <h2 class="mt-10 font-extrabold uppercase tracking-[-.02em]
+                     text-[clamp(2.2rem,6.8vw,6rem)] leading-[1.04] grad-brand">
+            {finalCTA}
+          </h2>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .grad-cyan{
+      background: linear-gradient(90deg,#22d3ee 0%,#10b981 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .grad-brand{
+      background: linear-gradient(90deg,#0ea5e9 0%,#10b981 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    /* fondo sutil con luz diagonal */
+    [data-mantras]::before{
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background:
+        radial-gradient(120vmax 80vmax at 12% 12%, #22d3ee12 0%, transparent 55%),
+        radial-gradient(120vmax 80vmax at 88% 20%, #10b98110 0%, transparent 60%),
+        linear-gradient(120deg, #ffffff08, transparent 40%);
+    }
+    @media (prefers-reduced-motion: reduce){
+      #finalBlock{ opacity:1 !important; pointer-events:auto !important; }
+    }
+  </style>
+
+  <script is:inline>
+    // @ts-nocheck
+    (() => {
+      const root     = document.currentScript?.closest('[data-mantras]');
+      if (!root) return;
+
+      const reduce   = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const scroller = root.querySelector('[data-scroller]');
+      const headline = root.querySelector('#headline');
+      const eyebrow  = root.querySelector('#eyebrow');
+      const finalBlk = root.querySelector('#finalBlock');
+
+      // Lee las 3 frases del DOM oculto
+      const STEPS = Array.from(root.querySelectorAll('#stepsData [data-step]'))
+        .map(el => (el.textContent || '').trim())
+        .slice(0,3);
+
+      if (!scroller || !headline || !finalBlk || STEPS.length < 1) return;
+
+      let current = 0;          // ya hay una frase pintada
+      let inited  = false;
+
+      const setHeadline = (seg, instant=false) => {
+        if (seg === current && inited) return;
+        current = seg;
+        if (instant || !inited){
+          headline.style.transition = 'none';
+          headline.textContent = STEPS[seg] || '';
+          headline.style.opacity = '1';
+        } else {
+          // más lento y sutil
+          headline.style.transition = 'opacity .42s ease';
+          headline.style.opacity = '0';
+          setTimeout(() => {
+            headline.textContent = STEPS[seg] || '';
+            headline.style.opacity = '1';
+          }, 320);
+        }
+      };
+
+      const onScroll = () => {
+        const rect   = scroller.getBoundingClientRect();
+        const vh     = innerHeight || 1;
+        const total  = Math.max(1, scroller.offsetHeight - vh);
+        const walked = Math.min(Math.max(-rect.top, 0), total);
+        const p      = walked / total; // 0..1
+
+        // 4 tramos: 0,1,2 = steps; 3 = final
+        const seg = Math.min(3, Math.floor(p * 4));
+
+        if (!inited){ setHeadline(0, true); inited = true; }
+
+        if (seg <= 2){
+          setHeadline(seg);
+          // TEAM3 visible en pasos
+          eyebrow.style.transition = 'opacity .42s ease';
+          eyebrow.style.opacity = '1';
+
+          finalBlk.style.opacity = '0';
+          finalBlk.style.pointerEvents = 'none';
+          headline.style.opacity = '1';
+        } else {
+          // crossfade suave al bloque final + fade-out del TEAM3
+          const t = Math.min(1, Math.max(0, (p - 0.70) / 0.20)); // 70%→90%
+          finalBlk.style.opacity = String(t);
+          finalBlk.style.pointerEvents = t > 0.02 ? 'auto' : 'none';
+
+          headline.style.transition = 'opacity .42s ease';
+          headline.style.opacity = String(1 - t);
+
+          eyebrow.style.transition = 'opacity .5s ease';
+          eyebrow.style.opacity = String(1 - t); // desaparece en el final
+        }
+      };
+
+      if (reduce){
+        eyebrow.style.opacity = '0';
+        finalBlk.style.opacity = '1';
+        finalBlk.style.pointerEvents = 'auto';
+        return;
+      }
+
+      onScroll();
+      let ticking = false;
+      const handler = () => {
+        if (!ticking){
+          requestAnimationFrame(() => { onScroll(); ticking = false; });
+          ticking = true;
+        }
+      };
+      addEventListener('scroll', handler, { passive: true });
+      addEventListener('resize', handler);
+    })();
+  </script>
+</section>

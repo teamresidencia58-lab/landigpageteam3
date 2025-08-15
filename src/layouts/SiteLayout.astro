@@ -1,0 +1,28 @@
+---
+import "../styles/global.css";
+const { title = "tu.studio — Branding & Websites", description = "Branding y sitios que venden antes de la llamada" } = Astro.props;
+---
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <slot />
+    <script type="module">
+      // Navbar: transparente -> sólido al hacer scroll (look day3)
+      const nav = document.querySelector('[data-nav]');
+      const onScroll = () => {
+        if (!nav) return;
+        if (window.scrollY > 10) nav.classList.add('bg-white/80','backdrop-blur','border-b','border-zinc-200');
+        else nav.classList.remove('bg-white/80','backdrop-blur','border-b','border-zinc-200');
+      };
+      onScroll(); addEventListener('scroll', onScroll, {passive:true});
+    </script>
+  </body>
+</html>
